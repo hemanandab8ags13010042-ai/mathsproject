@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: structurax
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: STRUCTURAX_DB_BACKEND
+        value: sqlite
+      - key: STRUCTURAX_SQLITE_PATH
+        value: /tmp/structurax.db
+      - key: MPLBACKEND
+        value: Agg
