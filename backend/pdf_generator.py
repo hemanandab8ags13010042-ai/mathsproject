@@ -131,6 +131,8 @@ def _render_complex_plane_png(
     fig.tight_layout(pad=1.1)
     buf = io.BytesIO()
     fig.savefig(buf, format="png", facecolor=fig.get_facecolor())
+    fig.clear()
+    del fig
     buf.seek(0)
     return buf
 
@@ -164,6 +166,8 @@ def _render_response_png(time_response: Dict[str, Any], title: str = "Displaceme
     fig.tight_layout(pad=1.1)
     buf = io.BytesIO()
     fig.savefig(buf, format="png", facecolor=fig.get_facecolor())
+    fig.clear()
+    del fig
     buf.seek(0)
     return buf
 

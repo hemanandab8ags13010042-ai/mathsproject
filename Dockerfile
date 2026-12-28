@@ -30,5 +30,5 @@ WORKDIR /app/backend
 
 EXPOSE 5000
 
-# Single-port production server (serves both /api/* and React SPA)
-CMD ["sh", "-c", "gunicorn app:app --bind 0.0.0.0:${PORT:-5000} --workers 2 --threads 4 --timeout 120"]
+# Single-port production server tuned for 512 MB free-tier containers (1 worker + 4 threads cuts RAM in half)
+CMD ["sh", "-c", "gunicorn app:app --bind 0.0.0.0:${PORT:-5000} --workers 1 --threads 4 --timeout 120 --graceful-timeout 30 --max-requests 250 --max-requests-jitter 25"]
